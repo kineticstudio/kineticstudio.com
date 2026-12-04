@@ -1,0 +1,86 @@
+---
+import kineticRaw from "@/assets/brand/logo.svg?raw";
+
+interface Props {
+  /** The client's wordmark, an image drawn in the text colour. */
+  wordmark: { src: string; width: number; height: number; name: string };
+  heading: string;
+  lead: string;
+  /** The client's site, filmed as it's live: a loop, a smaller one for phones, and its first frame. */
+  film: { src: string; small: string; poster: string; width: number; height: number; alt: string };
+}
+const { wordmark, heading, lead, film } = Astro.props;
+const kinetic = kineticRaw.replace(/<!--[\s\S]*?-->/g, "").replace(/\sid="[^"]*"/g, "").replace(/<svg /, '<svg role="img" aria-label="Kinetic" ');
+---
+
+<header class="g-hero">
+  <p class="g-hero_lockup">
+    <span class="g-hero_client" role="img" aria-label={wordmark.name} style={`--src:url(${wordmark.src});--ar:${wordmark.width}/${wordmark.height}`}></span>
+    <span aria-hidden="true">×</span>
+    <span class="g-hero_kinetic" set:html={kinetic} />
+  </p>
+  <h1 class="g-hero_title">{heading}</h1>
+  <p class="g-hero_lead text-style-large">{lead}</p>
+  <div class="g-hero_mat">
+    <video poster={film.poster} width={film.width} height={film.height} aria-label={film.alt} muted loop playsinline preload="none" data-film={film.src} data-film-small={film.small}></video>
+  </div>
+</header>
+
+<script>
+  /* the film plays while it's on screen, and stays a still for anyone who asked for less motion */
+  document.querySelectorAll<HTMLVideoElement>("[data-film]").forEach((v) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    new IntersectionObserver(([e]) => {
+      if (!e!.isIntersecting) return v.pause();
+      if (!v.src) v.src = innerWidth < 768 ? v.dataset.filmSmall! : v.dataset.film!;
+      v.play().catch(() => {});
+    }, { threshold: 0.1 }).observe(v);
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .g-hero {
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      padding-top: calc(var(--nav-height) + clamp(2rem, 6vh, 4.5rem));
+    }
+    .g-hero_lockup { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 clamp(1.75rem, 4vh, 2.75rem); }
+    .g-hero_client {
+      display: block;
+      height: 1.02rem;
+      aspect-ratio: var(--ar);
+      background: currentColor;
+      mask: var(--src) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--src) 0 0 / 100% 100% no-repeat;
+    }
+    .g-hero_kinetic svg { height: 1.875rem; width: auto; }
+    .g-hero_title {
+      max-width: 9em;
+      margin: 0 0 0 -0.03em;
+      font: 500 clamp(3.25rem, 8vw, 7.5rem) / 0.92 var(--display-family);
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      text-box: normal;
+    }
+    .g-hero_lead { max-width: 32em; margin: clamp(1.25rem, 3vh, 2rem) 0 0; }
+    /* their homepage on a mat of its own, a shade under the page */
+    .g-hero_mat {
+      margin-top: clamp(2.5rem, 7vh, 4.5rem);
+      padding: clamp(0.75rem, 4vw, 4rem);
+      border-radius: var(--radius-main);
+      background: var(--background-2);
+      & video { display: block; width: 100%; height: auto; border-radius: 0.625rem; }
+    }
+    /* the opening: everything is there on the first frame and settles a few pixels into place */
+    @media (prefers-reduced-motion: no-preference) {
+      .g-hero > * { animation: g-settle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+      .g-hero > :nth-child(2) { animation-delay: 0.04s; }
+      .g-hero > :nth-child(3) { animation-delay: 0.08s; }
+      .g-hero > :nth-child(4) { animation-delay: 0.12s; }
+    }
+  }
+  @keyframes g-settle { from { opacity: 0.35; transform: translateY(0.75rem); } }
+</style>

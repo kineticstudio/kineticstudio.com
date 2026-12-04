@@ -1,0 +1,73 @@
+---
+interface Props { items: readonly { id: string; nav: string }[] }
+const { items } = Astro.props;
+/* The anchor links: plain words down the side, the part you're in at full ink (Hunter, Dec 4, on a version with the
+   logo's lines and pill beside them: "What in the world is the Kinetic Active logo on the left?"). On a phone, one
+   button at the foot of the screen opens the list. */
+---
+
+<nav class="g-rail" aria-label="On this page">
+  <span class="g-rail_mark" aria-hidden="true"></span>
+  <ul>{items.map((s) => <li><a href={`#${s.id}`} data-for={s.id}>{s.nav}</a></li>)}</ul>
+</nav>
+<details class="g-jump" data-jump>
+  <summary>On this page</summary>
+  <ul>{items.map((s) => <li><a href={`#${s.id}`} data-for={s.id}>{s.nav}</a></li>)}</ul>
+</details>
+
+<script>
+  const jump = document.querySelector<HTMLDetailsElement>("[data-jump]")!;
+  const all = [...document.querySelectorAll<HTMLAnchorElement>(".g-rail a, .g-jump a")];
+  const mark = document.querySelector<HTMLElement>(".g-rail_mark")!;
+  const sections = [...document.querySelectorAll<HTMLElement>(".g-sec")];
+  let at = -1;
+  const place = () => { const a = document.querySelectorAll<HTMLElement>(".g-rail a")[at]; if (a) mark.style.transform = `translateY(${a.offsetTop + a.offsetHeight / 2 - 8}px)`; };
+  const read = () => {
+    const line = innerHeight * 0.35;
+    let i = sections.findIndex((s) => s.getBoundingClientRect().bottom > line);
+    if (i < 0 || innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = sections.length - 1;
+    jump.classList.toggle("is-on", sections[0]!.getBoundingClientRect().top < innerHeight * 0.6 && sections[sections.length - 1]!.getBoundingClientRect().bottom > innerHeight * 0.9);
+    if (i === at) return;
+    at = i;
+    place();
+    all.forEach((a) => (a.dataset.for === sections[i]!.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  };
+  addEventListener("scroll", read, { passive: true });
+  addEventListener("resize", () => { read(); place(); });
+  read();
+  requestAnimationFrame(() => requestAnimationFrame(() => mark.classList.add("is-live")));
+  jump.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) jump.open = false; });
+  document.addEventListener("click", (e) => { if (!jump.contains(e.target as Node)) jump.open = false; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") jump.open = false; });
+</script>
+
+<style is:global>
+  @layer components {
+    .g-rail {
+      position: sticky;
+      top: 6.5rem;
+      align-self: start;
+      & ul { list-style: none; margin: 0; padding: 0 0 0 1rem; }
+      & a {
+        display: block; width: fit-content; padding: 0.4rem 0; text-decoration: none; font-size: 1rem; line-height: 1.3;
+        color: color-mix(in srgb, var(--text) 58%, transparent); transition: color 0.25s ease;
+        &[aria-current], &:hover { color: var(--text); }
+        &:focus-visible { outline: var(--focus-width) solid var(--text); outline-offset: 2px; }
+      }
+    }
+    /* a short line that slides to the part you're in */
+    .g-rail_mark { position: absolute; left: 0; top: 0; width: 2px; height: 16px; border-radius: 2px; background: var(--text); &.is-live { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); } }
+    .g-jump { display: none; }
+    @media (width < 64rem) {
+      .g-rail { display: none; }
+      .g-jump {
+        position: fixed; z-index: 40; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); translate: -50% 5rem; visibility: hidden; display: block;
+        font-size: 1rem; line-height: 1.2; transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.4s;
+        &.is-on { translate: -50% 0; visibility: visible; }
+        & summary { display: flex; align-items: center; height: 2.75rem; padding: 0 1.25rem; border-radius: 100vw; background: var(--text); color: var(--background); cursor: pointer; white-space: nowrap; list-style: none; &::-webkit-details-marker { display: none; } }
+        & ul { position: absolute; left: 50%; bottom: calc(100% + 0.6rem); translate: -50% 0; width: max-content; margin: 0; padding: 0.5rem; list-style: none; border-radius: 1.25rem; background: var(--text); color: var(--background); }
+        & a { display: block; padding: 0.75rem 1rem; text-decoration: none; opacity: 0.7; &[aria-current] { opacity: 1; } }
+      }
+    }
+  }
+</style>

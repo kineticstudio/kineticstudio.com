@@ -1,0 +1,40 @@
+---
+import Steps from "@/components/guide/Steps.astro";
+interface Props { kinds: { id: string; label: string; steps: { title: string; body: string }[] }[] }
+const { kinds } = Astro.props;
+---
+
+<div data-kinds>
+  <div class="g-tabs" role="tablist" aria-label="What you're adding">
+    {kinds.map((k, i) => <button class="pill is-tab" type="button" role="tab" id={`tab-${k.id}`} aria-controls={`kind-${k.id}`} aria-selected={i ? "false" : "true"} tabindex={i ? -1 : 0}>{k.label}</button>)}
+  </div>
+  <div class="g-kinds">
+    {kinds.map((k, i) => <div role="tabpanel" id={`kind-${k.id}`} aria-labelledby={`tab-${k.id}`} class:list={[!i && "is-on"]}><Steps ordered steps={k.steps} /></div>)}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-kinds]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    root.querySelectorAll("[role=tabpanel]:not(.is-on) [data-reveal]").forEach((r) => r.classList.add("is-in"));
+    const pick = (i: number) => tabs.forEach((t, n) => {
+      t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")!)!.classList.toggle("is-on", n === i);
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => pick(i));
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+        const n = (i + d + tabs.length) % tabs.length; pick(n); tabs[n]!.focus();
+      });
+    });
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .g-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1.75rem; }
+    /* all 3 share one spot, so the page under them never moves */
+    .g-kinds { display: grid; & > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; translate: 0 0.4rem; &.is-on { visibility: visible; opacity: 1; translate: 0 0; transition: opacity 0.35s ease, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); } } }
+  }
+</style>

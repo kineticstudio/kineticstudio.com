@@ -1,0 +1,48 @@
+---
+interface Props {
+  /** `href` makes the title a link; `copy` puts a copy button on the row. Code in a body is set between backticks. */
+  steps: { title: string; body?: string; href?: string; copy?: string }[];
+  ordered?: boolean;
+}
+const { steps, ordered = false } = Astro.props;
+const List = ordered ? "ol" : "ul";
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const code = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+---
+
+<List class="g-steps">
+  {steps.map((s, i) => (
+    <li class:list={[s.copy && "has-copy"]} data-reveal style={`--reveal-delay:${Math.min(i, 4) * 0.05}s`}>
+      <h3>{s.href ? <a href={s.href} target="_blank" rel="noopener">{s.title}</a> : s.title}</h3>
+      {s.body && <p set:html={code(s.body)} />}
+      {s.copy && <button class="pill is-secondary" type="button" data-copy={s.copy} aria-label={`Copy ${s.title}`}>Copy</button>}
+    </li>
+  ))}
+</List>
+
+<script>
+  import "@/scripts/copy.ts";
+</script>
+
+<style is:global>
+  @layer components {
+    .g-steps {
+      list-style: none; margin: 0; padding: 0;
+      & li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0.35rem 2rem; align-items: baseline; padding: 1.25rem 0; border-top: var(--border-width) solid var(--border); }
+      & li.has-copy { position: relative; & p { padding-right: 6rem; } & .pill { position: absolute; right: 0; top: 50%; translate: 0 -50%; } }
+      & h3 { margin: 0; font: 500 1.0625rem / 1.5 var(--primary-family); letter-spacing: -0.01em; text-transform: none; text-box: normal; overflow-wrap: anywhere; }
+      & p { margin: 0; max-width: 40em; font-size: 1.0625rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 80%, transparent); text-wrap: pretty; text-box: normal; }
+      & code { font: inherit; color: var(--text); padding: 0.05em 0.35em 0.08em; border-radius: 0.3em; background: var(--background-2); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    }
+    .g-steps li[data-reveal] { transform: translateY(0.75rem); transition-duration: 0.7s; &.is-in { transform: none; } }
+    /* pointing at a row lets the others step back a little */
+    @media (hover: hover) {
+      .g-steps li > * { transition: opacity 0.25s ease; }
+      .g-steps:hover li:not(:hover) > * { opacity: 0.55; }
+    }
+    .g-steps ~ .g-steps { margin-top: clamp(2rem, 4vw, 3rem); }
+    @media (width < 48rem) {
+      .g-steps li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } .g-steps li.has-copy { & p { padding-right: 0; } & .pill { top: 1.1rem; translate: 0 0; height: 2rem; } }
+    }
+  }
+</style>

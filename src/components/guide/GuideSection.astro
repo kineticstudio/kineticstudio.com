@@ -1,0 +1,37 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  /** Who does this, and where. */
+  who?: string;
+  lead?: string;
+}
+const { id, title, who, lead } = Astro.props;
+---
+
+<section class="g-sec" id={id}>
+  <h2 class="g-sec_title" data-reveal>{title}</h2>
+  {(lead || who) && (
+    <div class="g-sec_intro" data-reveal>
+      {lead && <p set:html={lead} />}
+      {who && <p class="g-sec_who">{who}</p>}
+    </div>
+  )}
+  <slot />
+</section>
+
+<style is:global>
+  @layer components {
+    .g-sec {
+      scroll-margin-top: 6rem;
+      min-width: 0;
+      padding-bottom: clamp(5rem, 9vw, 8.5rem);
+      & a:not(.pill) { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color 0.25s ease; &:hover { text-decoration-color: currentColor; } }
+    }
+    .g-sec_title { margin: 0 0 1.1rem -0.02em; font: 500 clamp(2.5rem, 4.6vw, 4rem) / 1 var(--display-family); letter-spacing: -0.01em; text-transform: uppercase; text-box: normal; }
+    .g-sec [data-reveal] { transform: translateY(0.75rem); transition-duration: 0.7s; &.is-in { transform: none; } }
+    .g-sec_intro { margin-bottom: clamp(2rem, 4vw, 3rem);
+      & p { margin: 0; max-width: 36em; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; letter-spacing: -0.01em; text-wrap: pretty; text-box: normal; } }
+    .g-sec_intro .g-sec_who { margin-top: 0.9rem; font-size: var(--text-main); letter-spacing: 0; color: color-mix(in srgb, var(--text) 66%, transparent); }
+  }
+</style>
