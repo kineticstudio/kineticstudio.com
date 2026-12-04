@@ -1,0 +1,81 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import GuideHero from "@/components/guide/GuideHero.astro";
+import GuideRail from "@/components/guide/GuideRail.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import KindTabs from "@/components/guide/KindTabs.astro";
+import Lines from "@/components/guide/Lines.astro";
+import Prompt from "@/components/guide/Prompt.astro";
+import Steps from "@/components/guide/Steps.astro";
+import type { Guide } from "@/data/guides/types.ts";
+
+/* The handoff guide a client gets when their site wraps, one page each from src/data/guides/<client>.ts (its types.ts
+   says what a file holds). Out of the nav and search (NOINDEX_ROUTES); it travels by link. Made for Planned (Hunter,
+   Dec 4: "a much prettier version of this that feels Kinetic-branded, using the Kinetic typeface"), then: "This handoff
+   doc, we should systemize."
+
+   What he settled: the first pass had the logo's lines bending beside the links and things to type into ("we're going a
+   little bit too heavy with interaction"); "a dark mode so it's more like Kinetic"; "I still want micro animations, but I
+   just want it to be subtle". So: Kinetic's dark, plain rows that ease in, a short marker on the side links, the client's
+   homepage on film, tabs and copy buttons. Nothing else moves or does anything. */
+export function getStaticPaths() {
+  const files = import.meta.glob<{ default: Guide }>("/src/data/guides/*.ts", { eager: true });
+  return Object.entries(files)
+    .map(([path, file]) => ({ slug: path.split("/").pop()!.replace(/\.ts$/, ""), guide: file.default }))
+    .filter(({ slug, guide }) => guide && !slug.startsWith("_") && slug !== "types")
+    .map(({ slug, guide }) => ({ params: { client: slug }, props: { guide } }));
+}
+const { guide } = Astro.props as { guide: Guide };
+---
+
+<Layout theme="dark" footerForm={false} title={guide.heading} description={guide.lead}>
+  <GuideHero wordmark={{ ...guide.wordmark, name: guide.client }} heading={guide.heading} lead={guide.lead} film={guide.film} />
+  <div class="guide">
+    <GuideRail items={guide.sections} />
+    <div class="guide_body">
+      {guide.sections.map((s) => (
+        <GuideSection id={s.id} title={s.title} who={s.who} lead={s.lead}>
+          {s.blocks.map((b) =>
+            b.kind === "steps" ? <Steps ordered={b.ordered} steps={b.items} />
+            : b.kind === "tabs" ? <KindTabs label={b.label} kinds={b.tabs} />
+            : b.kind === "prompt" ? <Prompt title={b.title} text={b.text} button={b.button} />
+            : <Lines items={b.items} />
+          )}
+        </GuideSection>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<script>
+  /* the header leaves on the way down and is back the moment you scroll up (this page is for reading) */
+  const root = document.documentElement;
+  let y = scrollY;
+  addEventListener("scroll", () => {
+    const now = Math.max(0, scrollY);
+    if (Math.abs(now - y) < 6 && now > 80) return;
+    root.classList.toggle("is-nav-away", now > y && now > 80);
+    y = now;
+  }, { passive: true });
+  document.querySelector("[data-nav]")?.addEventListener("focusin", () => root.classList.remove("is-nav-away"));
+</script>
+
+<style is:global>
+  html:has(.guide) { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html:has(.guide) { scroll-behavior: auto; } }
+  @layer components {
+    html:has(.guide) .nav_wrap { transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.4s; }
+    html.is-nav-away .nav_wrap { translate: 0 -110%; visibility: hidden; }
+    .guide {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: var(--site-gutter);
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      padding-top: clamp(4.5rem, 9vw, 8rem);
+    }
+    .guide_body { min-width: 0; }
+    @media (width < 64rem) { .guide { grid-template-columns: minmax(0, 1fr); } }
+  }
+</style>

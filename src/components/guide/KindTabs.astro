@@ -1,11 +1,13 @@
 ---
 import Steps from "@/components/guide/Steps.astro";
-interface Props { kinds: { id: string; label: string; steps: { title: string; body: string }[] }[] }
-const { kinds } = Astro.props;
+import type { Step } from "@/data/guides/types.ts";
+
+interface Props { label: string; kinds: { id: string; label: string; steps: Step[] }[] }
+const { label, kinds } = Astro.props;
 ---
 
 <div data-kinds>
-  <div class="g-tabs" role="tablist" aria-label="What you're adding">
+  <div class="g-tabs" role="tablist" aria-label={label}>
     {kinds.map((k, i) => <button class="pill is-tab" type="button" role="tab" id={`tab-${k.id}`} aria-controls={`kind-${k.id}`} aria-selected={i ? "false" : "true"} tabindex={i ? -1 : 0}>{k.label}</button>)}
   </div>
   <div class="g-kinds">

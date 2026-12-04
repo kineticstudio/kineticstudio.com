@@ -1,4 +1,6 @@
 ---
+import { inline } from "@/utils/inline.ts";
+
 interface Props {
   id: string;
   title: string;
@@ -13,7 +15,7 @@ const { id, title, who, lead } = Astro.props;
   <h2 class="g-sec_title" data-reveal>{title}</h2>
   {(lead || who) && (
     <div class="g-sec_intro" data-reveal>
-      {lead && <p set:html={lead} />}
+      {lead && <p set:html={inline(lead)} />}
       {who && <p class="g-sec_who">{who}</p>}
     </div>
   )}

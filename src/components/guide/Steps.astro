@@ -1,20 +1,20 @@
 ---
+import type { Step } from "@/data/guides/types.ts";
+import { inline } from "@/utils/inline.ts";
+
 interface Props {
-  /** `href` makes the title a link; `copy` puts a copy button on the row. Code in a body is set between backticks. */
-  steps: { title: string; body?: string; href?: string; copy?: string }[];
+  steps: Step[];
   ordered?: boolean;
 }
 const { steps, ordered = false } = Astro.props;
 const List = ordered ? "ol" : "ul";
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const code = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 ---
 
 <List class="g-steps">
   {steps.map((s, i) => (
     <li class:list={[s.copy && "has-copy"]} data-reveal style={`--reveal-delay:${Math.min(i, 4) * 0.05}s`}>
       <h3>{s.href ? <a href={s.href} target="_blank" rel="noopener">{s.title}</a> : s.title}</h3>
-      {s.body && <p set:html={code(s.body)} />}
+      {s.body && <p set:html={inline(s.body)} />}
       {s.copy && <button class="pill is-secondary" type="button" data-copy={s.copy} aria-label={`Copy ${s.title}`}>Copy</button>}
     </li>
   ))}

@@ -111,6 +111,19 @@ Two Lumos rules worth knowing before touching a component:
   the `lumos-upgrade-version` skill, which merges a new Lumos release into
   these files.
 
+## Client handoff guides
+
+`/guides/<client>/` is the page a client gets when their site wraps: how to change and add pages, and where everything
+is. Planned's is the first (`/guides/planned/`). Unlisted: out of the nav, the sitemap and search.
+
+- One file per client in `src/data/guides/`; `types.ts` says what a file holds, `_template.ts` is the one to copy. The
+  page (`src/pages/guides/[client].astro`) and its parts (`src/components/guide/`) are the same for everyone.
+- `node scripts/guide-film.mjs <client> <https://their-site.com> --wordmark <their logo>` films their homepage as a loop
+  and prints the 2 lines to paste in. A homepage that doesn't move gets a still.
+- `node scripts/guide-check.mjs <address>` tests it in 3 browsers at 6 sizes. Run it on the build, and again once live.
+- The whole process (what goes in, where the facts come from, how it's sent) is in the `kinetic-contracts` skill,
+  `references/handoff-guides.md`.
+
 ## Hosting
 
 **Cloudflare builds this repo, and `main` is the live site.** Every push to

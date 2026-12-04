@@ -7,7 +7,7 @@ interface Props {
   heading: string;
   lead: string;
   /** The client's site, filmed as it's live: a loop, a smaller one for phones, and its first frame. */
-  film: { src: string; small: string; poster: string; width: number; height: number; alt: string };
+  film: { src?: string; small?: string; poster: string; width: number; height: number; alt: string };
 }
 const { wordmark, heading, lead, film } = Astro.props;
 const kinetic = kineticRaw.replace(/<!--[\s\S]*?-->/g, "").replace(/\sid="[^"]*"/g, "").replace(/<svg /, '<svg role="img" aria-label="Kinetic" ');
@@ -29,10 +29,10 @@ const kinetic = kineticRaw.replace(/<!--[\s\S]*?-->/g, "").replace(/\sid="[^"]*"
 <script>
   /* the film plays while it's on screen, and stays a still for anyone who asked for less motion */
   document.querySelectorAll<HTMLVideoElement>("[data-film]").forEach((v) => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!v.dataset.film || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     new IntersectionObserver(([e]) => {
       if (!e!.isIntersecting) return v.pause();
-      if (!v.src) v.src = innerWidth < 768 ? v.dataset.filmSmall! : v.dataset.film!;
+      if (!v.src) v.src = (innerWidth < 768 && v.dataset.filmSmall) || v.dataset.film!;
       v.play().catch(() => {});
     }, { threshold: 0.1 }).observe(v);
   });

@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string;
+  /** What the button copies, as it's shown. */
+  text: string;
+  button?: string;
+}
+const { title, text, button = "Copy" } = Astro.props;
+---
+
+<div class="g-prompt">
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <button class="pill is-primary" type="button" data-copy={text}>{button}</button>
+</div>
+
+<script>
+  import "@/scripts/copy.ts";
+</script>
+
+<style is:global>
+  @layer components {
+    .g-prompt {
+      margin-top: clamp(2rem, 4vw, 3rem);
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      border-radius: var(--radius-main);
+      background: var(--background-2);
+      & h3 { margin: 0 0 1rem; font: 500 1.0625rem / 1.5 var(--primary-family); letter-spacing: -0.01em; text-transform: none; text-box: normal; }
+      & p { margin: 0 0 1.5rem; font-size: 1.0625rem; line-height: 1.55; text-box: normal; overflow-wrap: anywhere; }
+    }
+  }
+</style>
