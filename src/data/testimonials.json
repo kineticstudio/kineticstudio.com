@@ -338,6 +338,42 @@
       "approved": false,
       "note": "Praise in passing, not written as a testimonial. Not approved: ask before using it.",
       "pages": []
+    },
+    {
+      "id": "zbiotics-stephen-lamb",
+      "kind": "praise",
+      "quote": "Dude… SUPER COOL!! I have not seen this new studio before. I love it. Congrats and thank you for building it!",
+      "name": "Stephen Lamb",
+      "role": "COO",
+      "company": "ZBiotics",
+      "source": "Email, Dec 4 2026 (about the Studio)",
+      "approved": false,
+      "note": "Praise in passing, not written as a testimonial. Not approved: ask before using it.",
+      "pages": []
+    },
+    {
+      "id": "zbiotics-gracie-smith-medallion",
+      "kind": "praise",
+      "quote": "letting me choose my medallion was a very nice touch",
+      "name": "Gracie Smith",
+      "role": "",
+      "company": "ZBiotics",
+      "source": "Slack #zbiotics-design, Dec 4 2026 (about the Studio invite)",
+      "approved": false,
+      "note": "Praise in passing, not written as a testimonial. Not approved: ask before using it.",
+      "pages": []
+    },
+    {
+      "id": "goodside-jessica-strelioff-deck",
+      "kind": "praise",
+      "quote": "whoa did this deck just come out the box like this. thats insane",
+      "name": "Jessica Strelioff",
+      "role": "",
+      "company": "Goodside",
+      "source": "Slack DM, Dec 4 2026 (about Cambium's deck in the Studio)",
+      "approved": false,
+      "note": "Praise in passing, not written as a testimonial. Not approved: ask before using it. 2 messages 25 seconds apart, joined.",
+      "pages": []
     }
   ]
 }
