@@ -6,6 +6,7 @@ import GuideSection from "@/components/guide/GuideSection.astro";
 import KindTabs from "@/components/guide/KindTabs.astro";
 import Lines from "@/components/guide/Lines.astro";
 import Prompt from "@/components/guide/Prompt.astro";
+import Shot from "@/components/guide/Shot.astro";
 import Steps from "@/components/guide/Steps.astro";
 import type { Guide } from "@/data/guides/types.ts";
 
@@ -39,6 +40,7 @@ const { guide } = Astro.props as { guide: Guide };
             b.kind === "steps" ? <Steps ordered={b.ordered} steps={b.items} />
             : b.kind === "tabs" ? <KindTabs label={b.label} kinds={b.tabs} />
             : b.kind === "prompt" ? <Prompt title={b.title} text={b.text} button={b.button} />
+            : b.kind === "shot" ? <Shot {...b} />
             : <Lines items={b.items} />
           )}
         </GuideSection>

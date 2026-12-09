@@ -21,7 +21,9 @@ export type Block =
   /** Something to paste somewhere else, with a copy button. */
   | { kind: "prompt"; title: string; text: string; button?: string }
   /** Real lines from the site, set large, each with where it's from. */
-  | { kind: "lines"; items: { label: string; text: string; lang?: string }[] };
+  | { kind: "lines"; items: { label: string; text: string; lang?: string }[] }
+  /** A screenshot of the tool, at its real size in pixels, with a short line under it. */
+  | { kind: "shot"; src: string; width: number; height: number; alt: string; caption?: string };
 
 export type Section = {
   /** Its anchor: guides/<client>/#id. Don't change one after the guide is sent. */
