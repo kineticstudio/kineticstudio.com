@@ -9,7 +9,7 @@ const IMG = "/images/guides/pave";
 /* Screenshots are 2.2 times their size here, captured in tiles with Chrome's zoom and stitched (Hunter, Dec 9: the
    first set "look very blurry"). width and height are the size they show at. */
 const shot = (name: string, width: number, height: number, alt: string, caption?: string) =>
-  ({ kind: "shot" as const, src: `${IMG}/${name}.webp`, width, height, alt, caption });
+  ({ kind: "shot" as const, src: `${IMG}/${name}-2x.webp`, width, height, alt, caption });
 
 export default {
   client: "Pave",
