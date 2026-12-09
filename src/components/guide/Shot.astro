@@ -1,5 +1,6 @@
 ---
-/* A screenshot of the tool the client edits in (Webflow, Sanity), so a step can be matched to the screen. Added for
+/* A screenshot of the tool the client edits in (Webflow, Sanity), so a step can be matched to the screen. Images are about 2x their `width` (the size they show at, never larger), so
+   they stay sharp on a Retina screen. Added for
    Pave's Webflow guide (Hunter, Dec 9: "take some screenshots"). Plain: a quiet frame, eases in like the rows. */
 interface Props {
   src: string;
@@ -21,7 +22,7 @@ const { src, width, height, alt, caption } = Astro.props;
 <style is:global>
   @layer components {
     .g-shot {
-      margin: clamp(1.5rem, 3vw, 2.25rem) 0; max-width: calc(var(--w) * 1.25);
+      margin: clamp(1.5rem, 3vw, 2.25rem) 0; max-width: var(--w);
       & a { display: block; border-radius: 0.75rem; overflow: hidden; border: var(--border-width) solid var(--border); background: var(--background-2); }
       & img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); }
       & figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 60%, transparent); }

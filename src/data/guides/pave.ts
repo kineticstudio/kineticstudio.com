@@ -6,6 +6,8 @@ import type { Guide } from "./types.ts";
    Pave's Webflow on Dec 9, 2026 (screenshots in public/images/guides/pave). If they move to Sanity, this becomes that
    guide. */
 const IMG = "/images/guides/pave";
+/* Screenshots are 2.2 times their size here, captured in tiles with Chrome's zoom and stitched (Hunter, Dec 9: the
+   first set "look very blurry"). width and height are the size they show at. */
 const shot = (name: string, width: number, height: number, alt: string, caption?: string) =>
   ({ kind: "shot" as const, src: `${IMG}/${name}.webp`, width, height, alt, caption });
 
@@ -27,7 +29,22 @@ export default {
           { title: "Design", body: "The pages and their layout. Good for changing the words on a page. Anything about layout, spacing or style is worth sending to us instead." },
           { title: "Staging", body: "[pave-v2.webflow.io](https://pave-v2.webflow.io) is a private copy of the site behind a Webflow login. Pages go there first, so you can check them before pave.com." },
         ] },
-        shot("cms", 1000, 560, "The CMS tab in Webflow, with Pave’s collections on the left and Blog Posts open", "The CMS tab. Collections on the left, their items on the right."),
+        shot("cms", 800, 540, "The CMS tab in Webflow, with Pave’s collections on the left and Blog Posts open", "The CMS tab. Collections on the left, their items on the right."),
+      ],
+    },
+    {
+      id: "safe", nav: "Without breaking anything", title: "Editing without breaking anything",
+      who: "Anyone, in Webflow",
+      lead: "Most of Webflow’s settings shape how the whole site looks and works, so it’s easy to feel unsure in there. These are the habits that keep a change small and easy to undo.",
+      blocks: [
+        { kind: "steps", items: [
+          { title: "Stay in the fields", body: "In the CMS, change only an item’s fields. Leave the collection’s Settings, its fields and anything under Site settings to us." },
+          { title: "Nothing is live until you publish", body: "Edits wait as a draft until you press Publish now, so you can stop and close the tab at any point." },
+          { title: "Unpublish, don’t delete", body: "Taking something off the site keeps the item, ready to publish again. Deleting it can’t be undone." },
+          { title: "See what changed", body: "At the bottom of every item, “View all activity for this item” opens its history." },
+          { title: "In Design, only words", body: "The panel on the right (Style, Settings, Interactions) changes how an element looks and behaves everywhere it’s used. If you need anything there, send it to us." },
+          { title: "Undo", body: "In Design, Command Z undoes the last change, and nothing reaches pave.com until you publish." },
+        ] },
       ],
     },
     {
@@ -41,27 +58,27 @@ export default {
           { title: "Change the Url", body: "A page on pave.com starts with a slash, like `/pricing`. A page on another site gets its full address, starting `https://`." },
           { title: "Publish now", body: "The button at the top right. The link changes on every page at once." },
         ] },
-        shot("footer-link", 1195, 500, "The Plans & Pricing item in Footer Links, with its Url set to /pricing", "Plans & Pricing in Footer Links. Its Url decides where the link goes."),
+        shot("footer-link", 1300, 530, "The Plans & Pricing item in Footer Links, with its Url set to /pricing", "Plans & Pricing in Footer Links. Its Url decides where the link goes."),
       ],
     },
     {
       id: "quotes", nav: "Customer quotes", title: "Customer quotes",
       who: "Anyone, in the CMS",
-      lead: "Every quote on the site is an item in Testimonials. To take one down, unpublish it rather than deleting it, so it’s there if you want it back. That’s how the repeat Grammarly and Clio quotes came off.",
+      lead: "Every quote on the site is an item in Testimonials. To take one down, unpublish it rather than deleting it, so it’s there if you want it back. That’s how the repeat Grammarly quote and Yvonne’s Clio quote came off.",
       blocks: [
         { kind: "steps", ordered: true, items: [
           { title: "Open Testimonials", body: "Each item is 1 quote, with the company, the person, their title and photo." },
           { title: "Pick the quote", body: "If a company has 2, the Quote field shows which one is which." },
           { title: "Unpublish it", body: "Open the arrow beside Publish now, then Unpublish. Its status goes to Draft and it leaves the site." },
         ] },
-        shot("quotes", 1195, 615, "The Testimonials collection, with a second Grammarly and Clio quote set to Draft", "The second Grammarly and Clio quotes, unpublished and kept as Drafts."),
-        shot("unpublish", 990, 240, "The arrow beside Publish now, open, showing Unpublish", "Unpublish sits under the arrow beside Publish now."),
+        shot("quotes", 743, 570, "The Testimonials collection, with a second Grammarly and Clio quote set to Draft", "The second Grammarly and Clio quotes, unpublished and kept as Drafts."),
+        shot("unpublish", 1076, 220, "The arrow beside Publish now, open, showing Unpublish", "Unpublish sits under the arrow beside Publish now."),
         { kind: "steps", items: [
           { title: "Where it sits on Customers", body: "Grid order sets its place in the grid on /customers, shared with the customer stories. Leave it empty and the quote isn’t on /customers." },
           { title: "Card size", body: "Tall for a short quote, big for a long one, full for a whole row." },
           { title: "Card colour and logo", body: "The card’s colour, and the trimmed logo it shows. Each field says what it does right under its name." },
         ] },
-        shot("quote-fields", 990, 410, "A testimonial’s Grid order, Card size, Card colour and Card logo fields", "Each field has a short note under its name. Worth a read before changing one."),
+        shot("quote-fields", 560, 335, "A testimonial’s Grid order, Card size, Card colour and Card logo fields", "Each field has a short note under its name. Worth a read before changing one."),
       ],
     },
     {
@@ -76,7 +93,7 @@ export default {
           { title: "Set the date once", body: "Date is the day it first goes live and never changes. For later edits, change Updated date instead." },
           { title: "Publish now", body: "Until then your edits wait as a draft, and the post shows Changes in draft in the list." },
         ] },
-        shot("post", 990, 830, "A blog post open in the CMS, showing its cover, meta fields and categories", "A post’s fields. The notes under each name say what it’s for."),
+        shot("post", 790, 720, "A blog post open in the CMS, showing its cover, meta fields and categories", "A post’s fields. The notes under each name say what it’s for."),
       ],
     },
     {
@@ -90,8 +107,8 @@ export default {
           { title: "Publish to staging", body: "Publish at the top right, then Publish to staging. Check the page on [pave-v2.webflow.io](https://pave-v2.webflow.io)." },
           { title: "Then pave.com", body: "Publish again and choose Publish to all domains." },
         ] },
-        shot("pages", 420, 660, "The Pages panel in Webflow’s Design tab", "The Pages panel. Draft pages and Branches are work in progress."),
-        shot("publish", 910, 218, "Webflow’s Publish panel, with Staging and Production side by side", "Staging first, then all domains, which includes pave.com."),
+        shot("pages", 440, 560, "The Pages panel in Webflow’s Design tab", "The Pages panel. Draft pages and Branches are work in progress."),
+        shot("publish", 962, 228, "Webflow’s Publish panel, with Staging and Production side by side", "Staging first, then all domains, which includes pave.com."),
       ],
     },
     {
@@ -104,6 +121,7 @@ export default {
           { title: "Layout and style", body: "Spacing, sizes, colours, or anything in the panel on the right in Design." },
           { title: "Forms and scripts", body: "Demo forms, Marketo, Chili Piper, tracking and anything in custom code." },
           { title: "When something looks off", body: "A broken page or a link that goes nowhere. A screenshot and the page’s address is all we need." },
+          { title: "If the site moves to Sanity", body: "This guide moves with it, with the same steps for Sanity." },
         ] },
       ],
     },
